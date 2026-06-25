@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NGO Dashboard</title>
+<style>
+body{
+font-family:'Segoe UI',sans-serif;
+margin:0;
+background:linear-gradient(135deg,#f5f7fa,#c3cfe2);
+min-height:100vh;
+}
+.header{
+background:#1f3c58;
+color:white;
+padding:18px 24px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+.header a{
+background:#e74c3c;
+color:white;
+text-decoration:none;
+padding:10px 18px;
+border-radius:8px;
+}
+.wrapper{
+max-width:960px;
+margin:40px auto;
+padding:0 20px;
+}
+.card{
+background:white;
+border-radius:18px;
+padding:28px;
+box-shadow:0 12px 28px rgba(0,0,0,0.12);
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px;
+margin-top:24px;
+}
+.info-box{
+background:#f8fbff;
+border:1px solid #dce8f5;
+border-radius:14px;
+padding:18px;
+}
+.label{
+font-size:13px;
+text-transform:uppercase;
+letter-spacing:1px;
+color:#6b7b8c;
+margin-bottom:6px;
+}
+.value{
+font-size:20px;
+font-weight:600;
+color:#1f2d3d;
+word-break:break-word;
+}
+.flash{
+margin-bottom:18px;
+padding:12px;
+border-radius:10px;
+background:#eafaf1;
+color:#1e8449;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h2 style="margin:0;">NGO Dashboard</h2>
+    <div style="opacity:0.85; margin-top:4px;">Welcome to your organization profile</div>
+  </div>
+  <a href="/logout">Logout</a>
+</div>
+<div class="wrapper">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+  <div class="card">
+    <h3 style="margin-top:0;">Registered NGO Details</h3>
+    <p style="color:#5f6b7a;">These are the details saved during NGO registration.</p>
+
+    <div class="grid">
+      <div class="info-box">
+        <div class="label">Name</div>
+        <div class="value">{{ ngo_name }}</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Email</div>
+        <div class="value">{{ ngo_email }}</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Phone</div>
+        <div class="value">{{ ngo_phone }}</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Location</div>
+        <div class="value">{{ ngo_location }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

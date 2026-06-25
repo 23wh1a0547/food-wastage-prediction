@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NGO Alert Response</title>
+<style>
+body{
+font-family:'Segoe UI',sans-serif;
+margin:0;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#d4fc79,#96e6a1);
+padding:20px;
+}
+.card{
+background:white;
+padding:32px;
+border-radius:18px;
+box-shadow:0 12px 30px rgba(0,0,0,0.15);
+width:100%;
+max-width:520px;
+text-align:center;
+}
+.status{
+font-size:28px;
+font-weight:700;
+margin-bottom:16px;
+color:#1f3c58;
+}
+.details{
+background:#f8fbff;
+border-radius:12px;
+padding:18px;
+text-align:left;
+margin-top:18px;
+}
+.label{
+font-size:13px;
+text-transform:uppercase;
+letter-spacing:1px;
+color:#6b7b8c;
+}
+.value{
+font-size:18px;
+margin-bottom:14px;
+color:#22313f;
+word-break:break-word;
+}
+a{
+display:inline-block;
+margin-top:14px;
+padding:10px 18px;
+background:#1f3c58;
+color:white;
+text-decoration:none;
+border-radius:8px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="status">Response: {{ response_status }}</div>
+  {% if alert %}
+  <p>The NGO response for this food pickup request has been recorded.</p>
+  <div class="details">
+    <div class="label">NGO Name</div>
+    <div class="value">{{ alert[3] or 'Not registered' }}</div>
+    <div class="label">NGO Email</div>
+    <div class="value">{{ alert[0] }}</div>
+    <div class="label">Phone</div>
+    <div class="value">{{ alert[4] or '-' }}</div>
+    <div class="label">Pickup Location</div>
+    <div class="value">{{ alert[1] }}</div>
+  </div>
+  {% else %}
+  <p>This request link is invalid or no longer available.</p>
+  {% endif %}
+</div>
+</body>
+</html>

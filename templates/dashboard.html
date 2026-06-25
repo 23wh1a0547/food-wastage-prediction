@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Waste Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+    --bg:#eef3f8;
+    --panel:#ffffff;
+    --text:#122033;
+    --muted:#6b7a90;
+    --line:#dfe7f1;
+    --primary:#1d4ed8;
+    --success:#0f9f6e;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+    --shadow:0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+body{
+    margin:0;
+    background:
+        radial-gradient(circle at top left, rgba(59,130,246,0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(16,185,129,0.10), transparent 24%),
+        var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page-shell{
+    max-width:1240px;
+    margin:0 auto;
+    padding:28px 20px 36px;
+}
+
+.topbar{
+    background:linear-gradient(135deg, #142235, #203856);
+    color:#fff;
+    border-radius:24px;
+    padding:22px 24px;
+    box-shadow:var(--shadow);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+}
+
+.topbar h1{
+    font-size:1.8rem;
+    margin:0;
+    font-weight:700;
+}
+
+.topbar p{
+    margin:6px 0 0;
+    color:rgba(255,255,255,0.72);
+    font-size:0.95rem;
+}
+
+.logout-btn{
+    border:none;
+    border-radius:12px;
+    padding:10px 18px;
+    background:#ff5a5f;
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.flash-stack{
+    margin-bottom:18px;
+}
+
+.alert-strip{
+    border:none;
+    border-radius:18px;
+    padding:14px 18px;
+    box-shadow:var(--shadow);
+    margin-bottom:18px;
+    font-weight:600;
+}
+
+.alert-neutral{
+    background:linear-gradient(135deg, #e2e8f0, #f8fafc);
+    color:#334155;
+}
+
+.alert-success{
+    background:linear-gradient(135deg, #dcfce7, #ecfdf5);
+    color:#166534;
+}
+
+.alert-warning{
+    background:linear-gradient(135deg, #fef3c7, #fff7ed);
+    color:#9a3412;
+}
+
+.alert-danger{
+    background:linear-gradient(135deg, #fee2e2, #fef2f2);
+    color:#b91c1c;
+}
+
+.panel{
+    background:var(--panel);
+    border:1px solid rgba(148,163,184,0.12);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    height:100%;
+}
+
+.panel-body{
+    padding:22px;
+}
+
+.panel-title{
+    margin:0 0 6px;
+    font-size:1.05rem;
+    font-weight:700;
+}
+
+.panel-subtitle{
+    margin:0;
+    color:var(--muted);
+    font-size:0.92rem;
+}
+
+.action-grid,
+.stats-grid,
+.info-grid{
+    display:grid;
+    gap:18px;
+}
+
+.action-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    margin-bottom:18px;
+}
+
+.stats-grid{
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    margin-bottom:18px;
+}
+
+.chart-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:18px;
+    margin-bottom:18px;
+}
+
+.info-grid{
+    grid-template-columns:1.1fr 0.9fr 1fr;
+    margin-bottom:18px;
+}
+
+.upload-box{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.form-control{
+    border-radius:14px;
+    min-height:48px;
+}
+
+.primary-btn,
+.ghost-btn,
+.success-btn{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    min-height:46px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:600;
+    border:none;
+}
+
+.primary-btn{
+    background:linear-gradient(135deg, #2563eb, #1d4ed8);
+    color:#fff;
+}
+
+.success-btn{
+    background:linear-gradient(135deg, #16a34a, #15803d);
+    color:#fff;
+}
+
+.ghost-btn{
+    background:#fff;
+    color:var(--primary);
+    border:1px solid #bfdbfe;
+}
+
+.stat-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.stat-card::after{
+    content:"";
+    position:absolute;
+    width:78px;
+    height:78px;
+    right:-10px;
+    top:-10px;
+    border-radius:50%;
+    opacity:0.18;
+}
+
+.tone-rose{background:linear-gradient(135deg, #fff1f2, #ffe4e6);}
+.tone-rose::after{background:#f43f5e;}
+.tone-amber{background:linear-gradient(135deg, #fff8db, #fef3c7);}
+.tone-amber::after{background:#f59e0b;}
+.tone-mint{background:linear-gradient(135deg, #ecfdf5, #dcfce7);}
+.tone-mint::after{background:#10b981;}
+.tone-sky{background:linear-gradient(135deg, #eff6ff, #dbeafe);}
+.tone-sky::after{background:#3b82f6;}
+
+.stat-label{
+    font-size:0.88rem;
+    color:#475569;
+    margin-bottom:8px;
+}
+
+.stat-value{
+    font-size:1.9rem;
+    line-height:1.05;
+    font-weight:700;
+    margin:0 0 6px;
+}
+
+.stat-note{
+    color:#64748b;
+    margin:0;
+    font-size:0.88rem;
+}
+
+.chart-wrap{
+    height:250px;
+    margin-top:14px;
+}
+
+.compact-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:18px;
+}
+
+.list-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--line);
+}
+
+.list-row:last-child{
+    border-bottom:none;
+    padding-bottom:0;
+}
+
+.list-label{
+    font-weight:600;
+    color:#243447;
+}
+
+.list-note{
+    font-size:0.85rem;
+    color:var(--muted);
+}
+
+.list-value{
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.table thead th{
+    color:#475569;
+    font-size:0.85rem;
+    border-bottom:1px solid var(--line);
+    background:#f8fafc;
+}
+
+.table td{
+    vertical-align:middle;
+    color:#1f2937;
+}
+
+.empty-state{
+    text-align:center;
+    padding:48px 24px;
+    color:var(--muted);
+}
+
+@media (max-width: 1100px){
+    .stats-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width: 900px){
+    .action-grid,
+    .chart-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width: 640px){
+    .page-shell{
+        padding:18px 14px 28px;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+    <div class="topbar">
+        <div>
+            <h1>Food Waste Management Dashboard</h1>
+            <p>Compact analytics for uploaded waste data with a clean, presentation-ready layout.</p>
+        </div>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-stack">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} rounded-4">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="alert-strip alert-{{ dashboard_data.alert.tone }}">
+        {{ dashboard_data.alert.message }}
+    </div>
+
+    {% if dashboard_data.has_data and dashboard_data.distribution.enabled %}
+    <div class="alert-strip alert-success">
+        <strong>{{ dashboard_data.distribution.headline }}</strong><br>
+        <span>{{ dashboard_data.distribution.details }}</span>
+    </div>
+    {% endif %}
+
+    <div class="action-grid">
+        <div class="panel">
+            <div class="panel-body">
+                <h2 class="panel-title">Upload Food Data</h2>
+                <p class="panel-subtitle">Supports global waste files, seasonal waste files, and one-day prepared-consumed leftover files.</p>
+                <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-box mt-3">
+                    <input type="file" name="file" class="form-control" accept=".csv,.xlsx,.xls" required>
+                    <button class="primary-btn">Upload & Analyze</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-body">
+                <h2 class="panel-title">Send Food Alert</h2>
+                <p class="panel-subtitle">Reach the alert workflow or export the analysis as a PDF report.</p>
+                <div class="upload-box mt-3">
+                    <a href="/send_alert_page" class="success-btn">Go to Alert Page</a>
+                    <a href="/download_report" class="ghost-btn">Download PDF Report</a>
+                </div>
+                {% if dashboard_data.has_data %}
+                <p class="panel-subtitle mt-3">
+                    {% if dashboard_data.dataset_type == "daily" %}
+                    Daily leftover files can be used to decide same-day NGO distribution.
+                    {% elif dashboard_data.dataset_type == "seasonal" %}
+                    Seasonal files help predict when NGO support may be needed most.
+                    {% else %}
+                    Global files are used for broader waste analysis and planning.
+                    {% endif %}
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if dashboard_data.has_data %}
+    <div class="stats-grid">
+        {% for card in dashboard_data.cards %}
+        <div class="panel stat-card tone-{{ card.tone }}">
+            <div class="panel-body">
+                <div class="stat-label">{{ card.title }}</div>
+                <p class="stat-value">{{ card.value }}</p>
+                <p class="stat-note">{{ card.note }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="chart-grid">
+        <div class="panel">
+            <div class="panel-body">
+                <h2 class="panel-title">{{ dashboard_data.chart_titles.trend }}</h2>
+                <p class="panel-subtitle">{{ dashboard_data.chart_titles.trend }}</p>
+                <div class="chart-wrap">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-body">
+                <h2 class="panel-title">{{ dashboard_data.chart_titles.forecast }}</h2>
+                <p class="panel-subtitle">{{ dashboard_data.chart_titles.forecast }}</p>
+                <div class="chart-wrap">
+                    <canvas id="forecastChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        <div class="panel">
+            <div class="panel-body">
+                <h2 class="panel-title">{{ dashboard_data.chart_titles.category }}</h2>
+                <p class="panel-subtitle">{{ dashboard_data.chart_titles.category }}</p>
+                <div class="chart-wrap">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-body">
+                <h2 class="panel-title">
+                    {% if dashboard_data.dataset_type == "daily" %}
+                    Distribution Snapshot
+                    {% elif dashboard_data.dataset_type == "seasonal" %}
+                    Top Hotel Types
+                    {% else %}
+                    Top Countries
+                    {% endif %}
+                </h2>
+                <p class="panel-subtitle">
+                    {% if dashboard_data.dataset_type == "daily" %}
+                    Quick numbers for immediate surplus distribution decisions.
+                    {% elif dashboard_data.dataset_type == "seasonal" %}
+                    Operating sources contributing the largest waste share.
+                    {% else %}
+                    Countries with the largest share of total waste in the uploaded data.
+                    {% endif %}
+                </p>
+                <div class="compact-list">
+                    {% for row in dashboard_data.country_rows %}
+                    <div class="list-row">
+                        <div>
+                            <div class="list-label">{{ row.label }}</div>
+                            <div class="list-note">{{ row.share }}% of total</div>
+                        </div>
+                        <div class="list-value">{{ "{:,.0f}".format(row.value) }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-body">
+                <h2 class="panel-title">Key Insights</h2>
+                <p class="panel-subtitle">A few quick indicators extracted from the uploaded dataset.</p>
+                <div class="compact-list">
+                    {% for row in dashboard_data.insight_rows %}
+                    <div class="list-row">
+                        <div class="list-label">{{ row.title }}</div>
+                        <div class="list-value">{{ row.value }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-body">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                    <h2 class="panel-title mb-1">{{ dashboard_data.table_title }}</h2>
+                    <p class="panel-subtitle">{{ dashboard_data.table_subtitle }}</p>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            {% for header in dashboard_data.table_headers %}
+                            <th>{{ header }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in dashboard_data.table_rows %}
+                        <tr>
+                            <td>{{ row.country }}</td>
+                            <td>{{ row.year }}</td>
+                            <td>{{ row.category }}</td>
+                            <td>{{ "{:,.2f}".format(row.waste) }}</td>
+                            <td>
+                                {% if row.loss is not none %}
+                                {% if row.loss is string %}
+                                {{ row.loss }}
+                                {% else %}
+                                {{ "{:,.2f}".format(row.loss) }}
+                                {% endif %}
+                                {% else %}
+                                Ready for NGO pickup
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="panel">
+        <div class="empty-state">
+            <h2 class="panel-title">No dataset analyzed yet</h2>
+            <p class="panel-subtitle">Upload any of the three supported files to see the styled dashboard with summary cards, compact charts, and NGO-ready insights.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% if dashboard_data.has_data %}
+<script>
+const datasetType = {{ dashboard_data.dataset_type|tojson }};
+const trendLabels = {{ dashboard_data.trend_labels|tojson }};
+const trendValues = {{ dashboard_data.trend_values|tojson }};
+const forecastLabels = {{ dashboard_data.forecast_labels|tojson }};
+const forecastValues = {{ dashboard_data.forecast_values|tojson }};
+const categoryLabels = {{ dashboard_data.category_labels|tojson }};
+const categoryValues = {{ dashboard_data.category_values|tojson }};
+
+const sharedOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            labels: {
+                boxWidth: 12,
+                usePointStyle: true,
+                color: "#334155"
+            }
+        }
+    },
+    scales: {
+        x: {
+            grid: {
+                display: false
+            },
+            ticks: {
+                color: "#64748b"
+            }
+        },
+        y: {
+            beginAtZero: true,
+            ticks: {
+                color: "#64748b"
+            },
+            grid: {
+                color: "rgba(148,163,184,0.18)"
+            }
+        }
+    }
+};
+
+const trendConfig = datasetType === "daily"
+    ? {
+        type: "bar",
+        data: {
+            labels: trendLabels,
+            datasets: trendValues.map((series) => ({
+                label: series.label,
+                data: series.data,
+                backgroundColor: series.color,
+                borderRadius: 8,
+                maxBarThickness: 24
+            }))
+        },
+        options: sharedOptions
+    }
+    : {
+        type: "bar",
+        data: {
+            labels: trendLabels,
+            datasets: [{
+                label: "Food Waste",
+                data: trendValues,
+                backgroundColor: "rgba(37, 99, 235, 0.78)",
+                borderRadius: 10,
+                maxBarThickness: 34
+            }]
+        },
+        options: sharedOptions
+    };
+
+new Chart(document.getElementById("trendChart"), trendConfig);
+
+new Chart(document.getElementById("forecastChart"), {
+    type: "line",
+    data: {
+        labels: forecastLabels,
+        datasets: [{
+            label: "Predicted Waste",
+            data: forecastValues,
+            borderColor: "#9333ea",
+            backgroundColor: "rgba(147, 51, 234, 0.12)",
+            fill: true,
+            tension: 0.35,
+            pointRadius: 4,
+            pointBackgroundColor: "#9333ea"
+        }]
+    },
+    options: sharedOptions
+});
+
+new Chart(document.getElementById("categoryChart"), {
+    type: "doughnut",
+    data: {
+        labels: categoryLabels,
+        datasets: [{
+            data: categoryValues,
+            backgroundColor: [
+                "#22c55e",
+                "#3b82f6",
+                "#f59e0b",
+                "#ef4444",
+                "#8b5cf6"
+            ],
+            borderColor: "#ffffff",
+            borderWidth: 3
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "62%",
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: {
+                    boxWidth: 12,
+                    usePointStyle: true
+                }
+            }
+        }
+    }
+});
+</script>
+{% endif %}
+</body>
+</html>

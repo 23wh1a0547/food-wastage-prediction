@@ -1,0 +1,121 @@
+Date,Hotel_Type,Food_Item,Waste_kg,Season
+2024-01-01,Banquet,Rice,30.34,Winter
+2024-01-02,Ala Carte,Salad,26.13,Winter
+2024-01-03,Banquet,Bread,29.83,Winter
+2024-01-04,Buffet,Rice,29.57,Winter
+2024-01-05,Buffet,Salad,13.94,Winter
+2024-01-06,Banquet,Meat,7.29,Winter
+2024-01-07,Banquet,Bread,13.1,Winter
+2024-01-08,Banquet,Rice,45.11,Winter
+2024-01-09,Buffet,Meat,10.31,Winter
+2024-01-10,Banquet,Bread,17.64,Winter
+2024-01-11,Banquet,Meat,18.83,Winter
+2024-01-12,Ala Carte,Fruits,18.52,Winter
+2024-01-13,Buffet,Fruits,19.31,Winter
+2024-01-14,Banquet,Rice,49.79,Winter
+2024-01-15,Banquet,Dairy,11.46,Winter
+2024-01-16,Banquet,Salad,47.65,Winter
+2024-01-17,Banquet,Fruits,39.27,Winter
+2024-01-18,Banquet,Rice,17.83,Winter
+2024-01-19,Ala Carte,Bread,15.0,Winter
+2024-01-20,Banquet,Bread,16.08,Winter
+2024-01-21,Buffet,Fruits,32.79,Winter
+2024-01-22,Banquet,Meat,16.32,Winter
+2024-01-23,Ala Carte,Dairy,33.38,Winter
+2024-01-24,Banquet,Salad,9.52,Winter
+2024-01-25,Banquet,Dairy,8.17,Winter
+2024-01-26,Buffet,Bread,19.8,Winter
+2024-01-27,Banquet,Dairy,5.99,Winter
+2024-01-28,Buffet,Salad,34.6,Winter
+2024-01-29,Ala Carte,Dairy,26.74,Winter
+2024-01-30,Buffet,Dairy,11.91,Winter
+2024-01-31,Ala Carte,Salad,22.62,Winter
+2024-02-01,Banquet,Bread,19.3,Winter
+2024-02-02,Ala Carte,Dairy,34.62,Winter
+2024-02-03,Ala Carte,Bread,44.51,Winter
+2024-02-04,Banquet,Bread,16.2,Winter
+2024-02-05,Banquet,Salad,45.62,Winter
+2024-02-06,Buffet,Curry,42.67,Winter
+2024-02-07,Ala Carte,Salad,6.0,Winter
+2024-02-08,Buffet,Curry,10.52,Winter
+2024-02-09,Buffet,Salad,46.29,Winter
+2024-02-10,Banquet,Salad,34.74,Winter
+2024-02-11,Buffet,Fruits,21.49,Winter
+2024-02-12,Banquet,Bread,23.01,Winter
+2024-02-13,Banquet,Dairy,36.81,Winter
+2024-02-14,Banquet,Fruits,21.61,Winter
+2024-02-15,Banquet,Fruits,5.92,Winter
+2024-02-16,Ala Carte,Dairy,5.56,Winter
+2024-02-17,Ala Carte,Curry,30.81,Winter
+2024-02-18,Ala Carte,Curry,28.89,Winter
+2024-02-19,Banquet,Meat,47.6,Winter
+2024-02-20,Buffet,Rice,10.33,Winter
+2024-02-21,Buffet,Bread,5.19,Winter
+2024-02-22,Buffet,Salad,14.35,Winter
+2024-02-23,Banquet,Meat,25.01,Winter
+2024-02-24,Banquet,Bread,27.9,Winter
+2024-02-25,Ala Carte,Salad,27.02,Winter
+2024-02-26,Banquet,Curry,15.69,Winter
+2024-02-27,Buffet,Rice,26.37,Winter
+2024-02-28,Buffet,Bread,47.35,Winter
+2024-02-29,Banquet,Dairy,11.01,Winter
+2024-03-01,Buffet,Curry,11.97,Summer
+2024-03-02,Buffet,Fruits,16.59,Summer
+2024-03-03,Buffet,Dairy,35.79,Summer
+2024-03-04,Buffet,Curry,41.66,Summer
+2024-03-05,Buffet,Meat,46.95,Summer
+2024-03-06,Ala Carte,Fruits,23.91,Summer
+2024-03-07,Buffet,Bread,41.51,Summer
+2024-03-08,Ala Carte,Bread,45.93,Summer
+2024-03-09,Buffet,Bread,12.5,Summer
+2024-03-10,Ala Carte,Curry,28.55,Summer
+2024-03-11,Buffet,Dairy,24.81,Summer
+2024-03-12,Buffet,Bread,46.04,Summer
+2024-03-13,Banquet,Meat,14.15,Summer
+2024-03-14,Ala Carte,Dairy,37.39,Summer
+2024-03-15,Banquet,Meat,42.05,Summer
+2024-03-16,Ala Carte,Bread,9.06,Summer
+2024-03-17,Banquet,Dairy,42.88,Summer
+2024-03-18,Buffet,Bread,36.3,Summer
+2024-03-19,Ala Carte,Salad,42.44,Summer
+2024-03-20,Buffet,Bread,38.67,Summer
+2024-03-21,Ala Carte,Fruits,47.23,Summer
+2024-03-22,Ala Carte,Bread,15.22,Summer
+2024-03-23,Banquet,Fruits,35.23,Summer
+2024-03-24,Buffet,Curry,15.51,Summer
+2024-03-25,Buffet,Fruits,17.55,Summer
+2024-03-26,Ala Carte,Fruits,23.92,Summer
+2024-03-27,Banquet,Meat,41.42,Summer
+2024-03-28,Ala Carte,Fruits,13.85,Summer
+2024-03-29,Banquet,Meat,25.79,Summer
+2024-03-30,Buffet,Rice,19.63,Summer
+2024-03-31,Banquet,Meat,32.5,Summer
+2024-04-01,Banquet,Rice,17.99,Summer
+2024-04-02,Banquet,Rice,29.59,Summer
+2024-04-03,Buffet,Salad,5.45,Summer
+2024-04-04,Ala Carte,Bread,31.37,Summer
+2024-04-05,Buffet,Fruits,36.44,Summer
+2024-04-06,Banquet,Meat,6.51,Summer
+2024-04-07,Buffet,Fruits,40.3,Summer
+2024-04-08,Banquet,Dairy,21.54,Summer
+2024-04-09,Banquet,Dairy,16.19,Summer
+2024-04-10,Banquet,Bread,31.21,Summer
+2024-04-11,Buffet,Dairy,41.08,Summer
+2024-04-12,Banquet,Rice,42.17,Summer
+2024-04-13,Buffet,Meat,8.12,Summer
+2024-04-14,Buffet,Meat,38.06,Summer
+2024-04-15,Ala Carte,Meat,38.63,Summer
+2024-04-16,Banquet,Meat,28.85,Summer
+2024-04-17,Buffet,Curry,33.45,Summer
+2024-04-18,Banquet,Salad,46.67,Summer
+2024-04-19,Buffet,Meat,12.53,Summer
+2024-04-20,Ala Carte,Salad,46.31,Summer
+2024-04-21,Banquet,Bread,35.27,Summer
+2024-04-22,Banquet,Curry,15.28,Summer
+2024-04-23,Buffet,Bread,42.88,Summer
+2024-04-24,Buffet,Bread,42.77,Summer
+2024-04-25,Buffet,Salad,30.49,Summer
+2024-04-26,Buffet,Salad,15.43,Summer
+2024-04-27,Ala Carte,Dairy,36.88,Summer
+2024-04-28,Buffet,Dairy,16.43,Summer
+2024-04-29,Ala Carte,Dairy,17.65,Summer
